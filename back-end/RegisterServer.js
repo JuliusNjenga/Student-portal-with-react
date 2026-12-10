@@ -53,17 +53,8 @@ route.post('/' , async(req , res)=>{
             `INSERT INTO STUDENT (ADMISSION_NUMBER, PASSWORD) VALUES ($1 , $2) RETURNING *`,
             [admin , hashPassword]
         );
-
-        
-        // const insertName = await pool.query(
-        //     `INSERT INTO STUDENT_DETAILS (STUDENT_NAME) VALUES($1)`,
-        //     [name]
             
-        // );
-        // const insertCourse = await pool.query(
-        //     `INSERT INTO COURSES(COURSE_NAME) VALUES($1)`,
-        //     [course]
-        // )
+  
         const student_id = insertStudent.rows[0].student_id;
         const student_details_table = await pool.query(`
             INSERT INTO STUDENT_DETAILS(STUDENT_ID ,STUDENT_NAME , COURSE_ID) VALUES($1 , $2 , $3) RETURNING *`,
@@ -74,7 +65,6 @@ route.post('/' , async(req , res)=>{
             student : {
                 student_name : formattedName,
                 course : course,
-                // name: formattedName,
                 fees_payable: student_details_table.rows[0].fees_payable,
                 semester : student_details_table.rows[0].semester,
                 intake : student_details_table.rows[0].intake,
