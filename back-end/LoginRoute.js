@@ -56,7 +56,8 @@ route.post('/' , async (req , res)=>{
         // console.log('catch block');
         // const {admin , password} = req.body
         // console.log(admin , password);
-        return res.status(400).send({message : 'unable to send data' , error});
+        console.log(error.message);
+        return res.status(400).send({message : 'unable to send data'});
         
     }
 });

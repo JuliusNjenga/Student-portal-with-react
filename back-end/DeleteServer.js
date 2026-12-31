@@ -3,9 +3,10 @@ const cors = require('cors');
 const route = express.Router();
 const pool = require('./db.js');
 const bcrypt = require('bcrypt');
+const VerifyToken = require('./VerifyToken.js');
 const port = 4000;
 
-route.delete('/' , async(req , res)=>{
+route.delete('/' ,VerifyToken , async(req , res)=>{
     try {
         const {admin , password} = req.body;
         const getUser = await pool.query(

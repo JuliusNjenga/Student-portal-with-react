@@ -2,7 +2,8 @@ const express = require('express');
 const port = 4000;
 const pool = require('./db.js');
 const route = express.Router();
-route.get('/:admin' , async(req , res)=>{
+const VerifyToken = require('./VerifyToken.js');
+route.get('/:admin' ,VerifyToken , async(req , res)=>{
     try {
         const {admin} = req.params;
         const user = await pool.query(
